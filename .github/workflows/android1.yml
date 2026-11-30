@@ -8,6 +8,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    defaults:
+      run:
+        working-directory: melvin-downloader-android
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -21,9 +24,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: MelvinDownloader-android
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: melvin-downloader-android/app/build/outputs/apk/debug/app-debug.apk
       - name: Attach APK to release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: app/build/outputs/apk/debug/app-debug.apk
+          files: melvin-downloader-android/app/build/outputs/apk/debug/app-debug.apk
